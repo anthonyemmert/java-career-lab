@@ -1,4 +1,5 @@
 package com.careerlab.fleet;
+import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
@@ -10,26 +11,45 @@ public class Main {
 
         Vehicle van3 = new Vehicle("VAN-003", "Ram", 59750, 60000, 325.00, true);
 
-        System.out.println("Vehicle: " + van1.getVehicleNumber());
-        System.out.println("Make: " + van1.getMake());
-        System.out.println("Mileage: " + van1.getMileage());
-        System.out.println("Oil Change Due: " + van1.getOilChangeDue());
-        System.out.println("Maintenance Cost: $" + van1.getMaintenanceCost());
-        System.out.println("Active: " + van1.isActive());
-        System.out.println("Oil Change Status: " + van1.getOilChangeStatus()+ "\n");
+        ArrayList<Vehicle> fleet = new ArrayList<>();
+        fleet.add(van1);
+        fleet.add(van2);
+        fleet.add(van3);
+
+        displayFleet(fleet);
+        displayNeedsOilChange(fleet);
+
+    }
+
+    public static void displayFleet(ArrayList<Vehicle> fleet) {
+
+        System.out.println("Total Vehicles: " + fleet.size() + "\n");
+
+        for (Vehicle vehicle : fleet) {
+
+            System.out.println("Vehicle: " + vehicle.getVehicleNumber());
+            System.out.println("Make: " + vehicle.getMake());
+            System.out.println("Mileage: " + vehicle.getMileage());
+            System.out.println("Oil Change Status: " + vehicle.getOilChangeStatus() + '\n');
+        }
 
 
-        System.out.println("Vehicle: " + van2.getVehicleNumber());
-        System.out.println("Make: " + van2.getMake());
-        System.out.println("Mileage: " + van2.getMileage());
-        System.out.println("Oil Change Due: " + van2.getOilChangeDue());
-        System.out.println("Maintenance Cost: $" + van2.getMaintenanceCost());
-        System.out.println("Active: " + van2.isActive());
-        System.out.println("Oil Change Status: " + van2.getOilChangeStatus() + "\n");
-
-        System.out.println("Vehicle: " + van3.getVehicleNumber());
-        System.out.println("Oil Change Status: " + van3.getOilChangeStatus());
 
 
+}
+    public static void displayNeedsOilChange(ArrayList<Vehicle> fleet) {
+
+        System.out.println("Vehicles Requiring Oil Changes " + "\n");
+
+        for (Vehicle vehicle : fleet) {
+
+            if (vehicle.getMileage() >= vehicle.getOilChangeDue()) {
+
+                System.out.println("Vehicle: " + vehicle.getVehicleNumber());
+                System.out.println("Mileage: " + vehicle.getMileage() + "\n");
+
+            }
+
+        }
     }
 }
