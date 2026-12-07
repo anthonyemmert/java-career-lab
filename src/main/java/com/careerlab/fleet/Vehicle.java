@@ -30,9 +30,35 @@ public class Vehicle {
         return mileage;
     }
 
+    public void setMileage(int mileage) {
+        if (mileage < 0){
+            System.out.println("Error: Mileage cannot be negative.");
+
+        }   else if (mileage < this.mileage){
+            System.out.println("Error: Mileage too low.");
+
+        }   else {
+            this.mileage = mileage;
+
+
+        }
+    }
+
     public int getOilChangeDue() {
         return oilChangeDue;
     }
+
+    public void setOilChangeDue(int oilChangeDue) {
+        if (oilChangeDue <= this.mileage){
+            System.out.println("Error:  Oil change due mileage must exceed current mileage.");
+
+        }   else {
+            this.oilChangeDue = oilChangeDue;
+
+
+        }
+    }
+
 
     public double getMaintenanceCost() {
         return maintenanceCost;

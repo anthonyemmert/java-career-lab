@@ -16,6 +16,10 @@ public class Main {
         fleet.add(van2);
         fleet.add(van3);
 
+        van1.setMileage(49000);
+        van1.setOilChangeDue(54000);
+
+
         displayFleet(fleet);
         displayNeedsOilChange(fleet);
 
@@ -41,15 +45,22 @@ public class Main {
 
         System.out.println("Vehicles Requiring Oil Changes " + "\n");
 
+        boolean found = false;
+
         for (Vehicle vehicle : fleet) {
 
             if (vehicle.getMileage() >= vehicle.getOilChangeDue()) {
+
+                found = true;
 
                 System.out.println("Vehicle: " + vehicle.getVehicleNumber());
                 System.out.println("Mileage: " + vehicle.getMileage() + "\n");
 
             }
 
+        }
+        if (!found) {
+            System.out.println("No vehicles currently require an oil change.");
         }
     }
 }
