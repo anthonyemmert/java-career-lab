@@ -11,13 +11,25 @@ public class Main {
 
         Vehicle van3 = new Vehicle("VAN-003", "Ram", 59750, 60000, 325.00, true);
 
-        ArrayList<Vehicle> fleet = new ArrayList<>();
-        fleet.add(van1);
-        fleet.add(van2);
-        fleet.add(van3);
+        FleetService service = new FleetService();
+
+        service.addVehicle(van1);
+        service.addVehicle(van2);
+        service.addVehicle(van3);
+
+        ArrayList<Vehicle> fleet = service.getFleet();
+
 
         van1.setMileage(49000);
         van1.setOilChangeDue(54000);
+
+        try {
+            van1.setOilChangeDue(48000);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error " + e.getMessage());
+        }
+
+        System.out.println("Next oil change: " + van1.getOilChangeDue());
 
 
         displayFleet(fleet);

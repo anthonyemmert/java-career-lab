@@ -32,10 +32,10 @@ public class Vehicle {
 
     public void setMileage(int mileage) {
         if (mileage < 0){
-            System.out.println("Error: Mileage cannot be negative.");
+            throw new IllegalArgumentException("Mileage cannot be negative.");
 
         }   else if (mileage < this.mileage){
-            System.out.println("Error: Mileage too low.");
+            throw new IllegalArgumentException("Error: Mileage too low.");
 
         }   else {
             this.mileage = mileage;
@@ -50,7 +50,7 @@ public class Vehicle {
 
     public void setOilChangeDue(int oilChangeDue) {
         if (oilChangeDue <= this.mileage){
-            System.out.println("Error:  Oil change due mileage must exceed current mileage.");
+            throw new IllegalArgumentException("Oil change due mileage must exceed current mileage.");
 
         }   else {
             this.oilChangeDue = oilChangeDue;
