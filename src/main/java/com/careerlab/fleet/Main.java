@@ -4,8 +4,11 @@ import java.util.ArrayList;
 public class Main {
     public static void main(String[] args) {
 
-        Vehicle van1 = new Vehicle("VAN-001", "Ford", 48250,
-                48000, 515.49, true);
+        Van van1 = new Van("VAN-001", "Ford", 48250,
+                48000, 515.49, true, 350.0, true);
+
+        Truck truck1 = new Truck("TRK-001", "Ford", 91800,
+                95000, 1200.00, true, 15000.0, true);
 
         Vehicle van2 = new Vehicle("VAN-002", "Chevrolet", 76300, 80000, 95.00, true);
 
@@ -16,6 +19,7 @@ public class Main {
         service.addVehicle(van1);
         service.addVehicle(van2);
         service.addVehicle(van3);
+        service.addVehicle(truck1);
 
         ArrayList<Vehicle> fleet = service.getFleet();
 
@@ -30,6 +34,17 @@ public class Main {
         }
 
         System.out.println("Next oil change: " + van1.getOilChangeDue());
+
+        System.out.println("Mileage: " + van1.getMileage());
+        System.out.println("Cargo Capacity: " + van1.getCargoCapacity());
+        System.out.println("High Roof: " + van1.isHighRoof() + '\n');
+
+        System.out.println("Towing Capacity: " + truck1.getTowingCapacity());
+
+        System.out.println("Has four-wheel drive? : " + truck1.isFourWheelDrive());
+
+
+
 
 
         displayFleet(fleet);
