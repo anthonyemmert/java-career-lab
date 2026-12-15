@@ -25,5 +25,10 @@ public class Truck extends Vehicle {
         return fourWheelDrive;
     }
 
+    @Override
+    public String getVehicleType() {
+        return "Truck";
+    }
+
 }
 

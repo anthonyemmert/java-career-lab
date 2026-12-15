@@ -59,6 +59,7 @@ public class Main {
         for (Vehicle vehicle : fleet) {
 
             System.out.println("Vehicle: " + vehicle.getVehicleNumber());
+            System.out.println("Type: " + vehicle.getVehicleType());
             System.out.println("Make: " + vehicle.getMake());
             System.out.println("Mileage: " + vehicle.getMileage());
             System.out.println("Oil Change Status: " + vehicle.getOilChangeStatus() + '\n');

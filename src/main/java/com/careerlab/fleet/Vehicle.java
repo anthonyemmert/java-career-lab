@@ -18,6 +18,10 @@ public class Vehicle {
         this.active = active;
     }
 
+    public String getVehicleType() {
+        return "Vehicle";
+    }
+
     public String getVehicleNumber() {
         return vehicleNumber;
     }

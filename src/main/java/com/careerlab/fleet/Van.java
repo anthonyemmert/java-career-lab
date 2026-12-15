@@ -25,6 +25,14 @@ public class Van extends Vehicle {
         return highRoof;
     }
 
+
+    @Override
+    public String getVehicleType() {
+        return "Van";
+
+    }
+
 }
+
 
 
