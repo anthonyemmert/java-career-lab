@@ -1,6 +1,6 @@
 package com.careerlab.fleet;
 
-public class Vehicle {
+public abstract class Vehicle {
     private String vehicleNumber;
     private String make;
     private int mileage;
@@ -18,9 +18,9 @@ public class Vehicle {
         this.active = active;
     }
 
-    public String getVehicleType() {
-        return "Vehicle";
-    }
+    public abstract String getVehicleType();
+
+    public abstract String getSpecializedDetails();
 
     public String getVehicleNumber() {
         return vehicleNumber;

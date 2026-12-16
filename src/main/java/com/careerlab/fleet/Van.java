@@ -25,11 +25,16 @@ public class Van extends Vehicle {
         return highRoof;
     }
 
-
     @Override
     public String getVehicleType() {
         return "Van";
 
+    }
+
+    @Override
+    public String getSpecializedDetails(){
+        return "Cargo Capacity: " + cargoCapacity +" cubic feet\n" +
+         "High Roof: " + isHighRoof();
     }
 
 }

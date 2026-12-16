@@ -30,5 +30,11 @@ public class Truck extends Vehicle {
         return "Truck";
     }
 
+    @Override
+    public String getSpecializedDetails(){
+        return "Towing Capacity: " + towingCapacity +" lbs\n" +
+                "Four-Wheel Drive: " + isFourWheelDrive();
+    }
+
 }
 

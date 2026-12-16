@@ -10,9 +10,9 @@ public class Main {
         Truck truck1 = new Truck("TRK-001", "Ford", 91800,
                 95000, 1200.00, true, 15000.0, true);
 
-        Vehicle van2 = new Vehicle("VAN-002", "Chevrolet", 76300, 80000, 95.00, true);
+        Vehicle van2 = new Van("VAN-002", "Chevrolet", 76300, 80000, 95.00, true, 250.0, false);
 
-        Vehicle van3 = new Vehicle("VAN-003", "Ram", 59750, 60000, 325.00, true);
+        Vehicle van3 = new Van("VAN-003", "Ram", 59750, 60000, 325.00, true, 400.00, true);
 
         FleetService service = new FleetService();
 
@@ -62,6 +62,7 @@ public class Main {
             System.out.println("Type: " + vehicle.getVehicleType());
             System.out.println("Make: " + vehicle.getMake());
             System.out.println("Mileage: " + vehicle.getMileage());
+            System.out.println(vehicle.getSpecializedDetails());
             System.out.println("Oil Change Status: " + vehicle.getOilChangeStatus() + '\n');
         }
 
